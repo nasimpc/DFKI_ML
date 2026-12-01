@@ -1,8 +1,37 @@
-# Machine Learning for Autonomous Robots – Exercise Sheet 1
+# Machine Learning for Autonomous Robots – Exercise Sheets
 
-Group 5 solution for Exercise Sheet 1 (WiSe '26/'27, Prof. Dr. Frank Kirchner). Due 17.11.2026.
+Group 5 solutions for the exercise sheets (WiSe '26/'27, Prof. Dr. Frank Kirchner).
 
-## Contents
+| Sheet | Notebook | Topic | Due |
+|---|---|---|---|
+| 1 | `ex01.ipynb` | feature selection, PCA | 17.11.2026 |
+| 2 | `ex02.ipynb` | SVMs, gradient descent and linear regression | 01.12.2026 |
+
+## Exercise Sheet 2
+
+| File | Description |
+|---|---|
+| `ex02.ipynb` | **Submission notebook**: solved, executed, with outputs and plots (`GROUP_NUMBER = 5`) |
+| `SOLUTION_NOTES_ex02.md` | Explanation of the solution, with links to the lecture slides |
+| `04_classification2.pdf`, `05_regression1.pdf` | SVM and linear regression lecture slides |
+
+**Exercise 1: Support Vector Machines**
+- 1.1–1.2: linear SVM on blobs: effect of C on support vectors and margin, removing (non-)support vectors
+- 1.3–1.4: linear vs. RBF kernel on moons, including what happens at `gamma = 0`
+- 1.5: 10-fold CV grid search over (C, gamma). Best is C = 2^15, gamma = 2^-5 (0.985)
+- 1.6: CV error 0.015 vs. 0.395 on the dataset C rotated by −44° (distribution shift)
+
+**Exercise 2: Gradient Descent and Linear Regression**
+- 2.1: gradient descent, plus pen and paper for `ALPHA_G = 1.1` (diverges)
+- 2.2: `predict`, `sse`, `dSSEdw`
+- 2.3: learning rates, σ̂ ≈ 1.50, α_crit = 0.003364
+- 2.4: `mystery_grad` has bug (D), found experimentally
+
+Re-run: `.venv/bin/jupyter nbconvert --to notebook --execute --inplace ex02.ipynb`. Upload `ex02.ipynb` via JupyterHub by 23:59 on 01.12.2026.
+
+## Exercise Sheet 1
+
+### Contents
 
 | File | Description |
 |---|---|
@@ -12,7 +41,7 @@ Group 5 solution for Exercise Sheet 1 (WiSe '26/'27, Prof. Dr. Frank Kirchner). 
 | `main.pdf` | Preprocessing lecture slides |
 | `pyproject.toml`, `uv.lock` | Python environment definition |
 
-## Tasks
+### Tasks
 
 **Problem 1: Feature Selection (Iris dataset)**
 - 1A: absolute Pearson feature–feature / feature–class correlations and CFS merit
@@ -41,6 +70,6 @@ Re-run the whole notebook from a fresh kernel:
 
 The Olivetti faces dataset is downloaded by scikit-learn on first run.
 
-## Submission
+### Submission (sheet 1)
 
 Upload `ex01.ipynb` via JupyterHub by 23:59 on 17.11.2026. The notebook must stay precompiled, with all outputs, and with the nbgrader cell metadata unchanged.

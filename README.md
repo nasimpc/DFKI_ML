@@ -44,3 +44,30 @@ The Olivetti faces dataset is downloaded by scikit-learn on first run.
 ## Submission
 
 Upload `ex01.ipynb` via JupyterHub by 23:59 on 17.11.2026. The notebook must stay precompiled, with all outputs, and with the nbgrader cell metadata unchanged.
+
+## Exercise Sheet 3
+
+Due 15.12.2026. Topics: Gaussian process regression and gradient boosting.
+
+| File | Description |
+|---|---|
+| `ex03.ipynb` | **Submission notebook**: solved, executed, with outputs and plots |
+| `SOLUTION_NOTES_ex03.md` | Explanation of the solution: kernel choice, results tables |
+| `ensemble_01_01.png` | Figure 1 of the notebook (gradient boosting diagram) |
+
+**Problem 1: Gaussian Process Regression (OpenML climate, Germany)**
+- 1A: table mapping the tutorial's kernels to scikit-learn's (`RBF`, `RationalQuadratic`, `ExpSineSquared`, `WhiteKernel`, …)
+- 1B: trend + local periodic + rational quadratic kernel. Train R² = 1.000, test R² = 0.926 (random 80/20 split)
+- 1C: forecast of the last 60 months: R² = 0.930, 93 % inside the 95 % interval (monthly climatology baseline: 0.938)
+
+**Problem 2: Gradient Boosting (Lisbon house prices)**
+- 2A: Random Forest vs. XGBoost
+- 2B: preprocessing: 223 unique rows, 19 features after one-hot encoding
+- 2C: five `XGBRegressor` settings. Best test MAE is 112,036 € (defaults); 5 stumps give 243,088 €
+- 2D: three trees (root split `AreaNet < 135`) and weight / gain feature importance
+
+XGBoost on macOS needs `libomp`, and `xgboost.plot_tree` needs the Graphviz `dot` program on the `PATH`. On macOS 12,
+where Homebrew no longer ships prebuilt packages, both can come from conda-forge, e.g.
+`micromamba create -n tools -c conda-forge graphviz llvm-openmp`.
+
+Re-run: `.venv/bin/jupyter nbconvert --to notebook --execute --inplace ex03.ipynb`. Upload `ex03.ipynb` via JupyterHub by 23:59 on 15.12.2026.

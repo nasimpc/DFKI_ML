@@ -6,6 +6,17 @@ Group 5 solutions for the exercise sheets (WiSe '26/'27, Prof. Dr. Frank Kirchne
 |---|---|---|---|
 | 1 | `ex01.ipynb` | feature selection, PCA | 17.11.2026 |
 | 2 | `ex02.ipynb` | SVMs, gradient descent and linear regression | 01.12.2026 |
+| 3 | [ex03.ipynb](ex03.ipynb) | Gaussian process regression and XGBoost | 15.12.2026 |
+
+## Exercise Sheet 3
+
+[Solution notes](SOLUTION_NOTES_ex03.md) explain the seasonal temperature forecast and compare five models for Lisbon house prices. Keep `ensemble_01_01.png` next to the notebook for Figure 1.
+
+Run `uv sync` and ensure Graphviz's `dot` executable is on your PATH. On macOS, `brew install graphviz libomp` supplies Graphviz and the OpenMP runtime for XGBoost. The first run downloads OpenML datasets 40918 and 43660.
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace ex03.ipynb
+```
 
 ## Exercise Sheet 2
 
